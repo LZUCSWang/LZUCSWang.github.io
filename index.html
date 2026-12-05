@@ -1,88 +1,310 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-style="lab" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Personal resume website of Xianyi Wang, also known as 王贤义.">
+    <meta name="color-scheme" content="light dark">
     <title>Xianyi Wang</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3EXW%3C/text%3E%3C/svg%3E"
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const params = new URLSearchParams(window.location.search);
+        const choose = (key, valid, fallback) => {
+          const requested = params.get(key);
+          if (valid.includes(requested)) return requested;
+          try {
+            const saved = localStorage.getItem(key);
+            if (valid.includes(saved)) return saved;
+          } catch {
+            // URL parameters and system preferences work with storage blocked.
+          }
+          return fallback;
+        };
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.dataset.style = choose("style", ["lab", "editorial", "bento"], "lab");
+        root.dataset.theme = choose("theme", ["light", "dark"], systemTheme);
+        root.dataset.lang = choose("lang", ["en", "zh"], "en");
+        root.lang = root.dataset.lang === "zh" ? "zh-CN" : "en";
+      })();
+    </script>
     <link rel="stylesheet" href="assets/styles.css">
   </head>
   <body>
-    <div class="shell">
+    <a class="skip-link" href="#main-content" data-ui="skipToContent">Skip to content</a>
+
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-glow ambient-glow-a"></div>
+      <div class="ambient-glow ambient-glow-b"></div>
+    </div>
+
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" data-scroll-progress></div>
+    </div>
+
+    <div class="shell" id="top">
       <header class="topbar" aria-label="Site controls">
-        <a class="brand" href="#" aria-label="Xianyi Wang home">
+        <a class="brand" href="#top" aria-label="Xianyi Wang home">
           <span class="brand-mark" data-profile-initials aria-hidden="true">XW</span>
-          <span class="brand-text" data-profile-name>Xianyi Wang</span>
+          <span class="brand-identity">
+            <span class="brand-text" data-profile-name>Xianyi Wang</span>
+            <span class="brand-sub" data-profile-cn>王贤义</span>
+          </span>
         </a>
+
+        <div class="style-switcher" role="group" aria-label="Visual style" data-style-switcher>
+          <button class="style-pill" type="button" data-set-style="lab" aria-pressed="true">
+            <span class="style-dot" aria-hidden="true"></span>
+            <span data-ui="styleLab">Interactive Lab</span>
+          </button>
+          <button class="style-pill" type="button" data-set-style="editorial" aria-pressed="false">
+            <span class="style-dot" aria-hidden="true"></span>
+            <span data-ui="styleEditorial">Editorial</span>
+          </button>
+          <button class="style-pill" type="button" data-set-style="bento" aria-pressed="false">
+            <span class="style-dot" aria-hidden="true"></span>
+            <span data-ui="styleBento">Minimal Bento</span>
+          </button>
+        </div>
+
         <nav class="controls" aria-label="Quick actions">
-          <button class="icon-button" type="button" data-action="search" aria-label="Search">
-            <span aria-hidden="true">⌕</span>
+          <button
+            class="control-btn search-trigger"
+            type="button"
+            data-action="search"
+            aria-label="Search"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <span class="search-trigger-text" data-ui="searchShort">Search</span>
+            <kbd class="kbd-hint" data-kbd-shortcut>Ctrl K</kbd>
           </button>
-          <button class="icon-button" type="button" data-action="language" aria-label="Switch language">
-            <span data-lang-label>中</span>
+
+          <button
+            class="control-btn icon-only"
+            type="button"
+            data-action="language"
+            aria-label="Switch language"
+          >
+            <span class="lang-badge" data-lang-label>中</span>
           </button>
-          <button class="icon-button" type="button" data-action="theme" aria-label="Switch theme">
-            <span data-theme-icon aria-hidden="true">◐</span>
+
+          <button
+            class="control-btn icon-only"
+            type="button"
+            data-action="theme"
+            aria-label="Switch theme"
+          >
+            <span class="theme-glyph" data-theme-icon aria-hidden="true"></span>
           </button>
-          <button class="icon-button" type="button" data-action="settings" aria-label="Settings">
-            <span aria-hidden="true">⚙</span>
+
+          <button
+            class="control-btn icon-only"
+            type="button"
+            data-action="settings"
+            aria-label="Settings"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 .92-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 .92 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51.92H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51.92Z"></path>
+            </svg>
           </button>
         </nav>
       </header>
 
-      <main class="page layout">
-        <aside class="sidebar" aria-label="Basic profile">
-          <section class="hero-copy">
-            <p class="eyebrow" data-ui="eyebrow">Resume Website</p>
-            <h1 data-profile-name>Xianyi Wang</h1>
-            <p class="name-cn" data-profile-cn>王贤义</p>
-            <p class="summary" data-ui="summary"></p>
-            <div class="hero-actions" data-hero-links aria-label="Profile links"></div>
-          </section>
-
-          <section class="status-panel" aria-label="Profile snapshot">
-            <div class="signal-stack" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+      <main class="page">
+        <section class="hero-stage" aria-label="Introduction">
+          <div class="hero-primary">
+            <div class="hero-kicker-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <p class="eyebrow" data-ui="eyebrow">Resume Website</p>
+              <span class="hero-style-tag" data-current-style-badge>Interactive Lab</span>
             </div>
-            <p class="status-kicker" data-ui="snapshot">Snapshot</p>
-            <dl class="snapshot-list" data-snapshot></dl>
-          </section>
 
-          <section class="sidebar-sections" data-sidebar-sections aria-label="Basic information"></section>
-        </aside>
+            <div class="hero-name-lockup">
+              <h1 data-profile-name>Xianyi Wang</h1>
+              <p class="name-cn" data-profile-cn>王贤义</p>
+            </div>
 
-        <section class="main-content" aria-label="Main resume content">
-          <div class="main-section-list" data-main-sections></div>
+            <p class="summary" data-ui="summary"></p>
+
+            <div class="hero-focus-pills" data-focus-pills aria-label="Core research topics"></div>
+
+            <div class="hero-actions-row">
+              <div class="hero-actions" data-hero-links aria-label="Profile links"></div>
+              <button class="ghost-action" type="button" data-action="print">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M6 9V3h12v6"></path>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="7"></rect>
+                </svg>
+                <span data-ui="printAction">Print / PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <article class="cvrp-card" aria-label="Interactive routing visualizer">
+              <div class="cvrp-header">
+                <div class="cvrp-title-group">
+                  <span class="cvrp-kicker" data-ui="canvasKicker">Routing Sandbox</span>
+                  <strong class="cvrp-title" data-ui="canvasTitle">Online Decomposition · CVRP</strong>
+                </div>
+                <div class="cvrp-actions">
+                  <button class="mini-btn" type="button" data-canvas-action="toggle" aria-pressed="true">
+                    <span data-canvas-toggle-label>Pause</span>
+                  </button>
+                  <button class="mini-btn" type="button" data-canvas-action="resample">
+                    <span data-ui="canvasResample">Resample</span>
+                  </button>
+                </div>
+              </div>
+              <div class="cvrp-canvas-wrap">
+                <canvas
+                  class="cvrp-canvas"
+                  data-cvrp-canvas
+                  width="540"
+                  height="268"
+                  aria-label="Interactive capacitated vehicle routing graph animation"
+                ></canvas>
+                <div class="cvrp-overlay-hint" data-ui="canvasHint">Click canvas to add a node</div>
+              </div>
+              <div class="cvrp-metrics" data-cvrp-metrics>
+                <div class="metric-cell">
+                  <span class="metric-label" data-ui="metricNodes">Nodes</span>
+                  <strong class="metric-value" data-metric-nodes>18</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label" data-ui="metricRoutes">Sub-routes</span>
+                  <strong class="metric-value" data-metric-routes>3</strong>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label" data-ui="metricCost">Tour Cost</span>
+                  <strong class="metric-value" data-metric-cost>0.00</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="snapshot-card" aria-label="Profile snapshot">
+              <div class="snapshot-head">
+                <p class="status-kicker" data-ui="snapshot">Snapshot</p>
+                <span class="snapshot-code">LZU · CS</span>
+              </div>
+              <dl class="snapshot-list" data-snapshot></dl>
+            </article>
+          </div>
         </section>
+
+        <div class="workspace-grid" id="main-content">
+          <aside class="rail" aria-label="Section navigation and overview">
+            <div class="rail-sticky">
+              <nav class="toc-card" aria-label="Resume sections">
+                <p class="toc-title" data-ui="tocTitle">On this page</p>
+                <ol class="toc-list" data-toc-list></ol>
+              </nav>
+
+              <section class="rail-sections" data-sidebar-sections aria-label="Basic information"></section>
+            </div>
+          </aside>
+
+          <section class="content-stream" aria-label="Main resume content">
+            <div class="sections-container" data-main-sections></div>
+          </section>
+        </div>
       </main>
+
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span class="footer-brand" data-profile-name>Xianyi Wang</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span data-ui="footerNote">Static data-driven resume hosted on GitHub Pages.</span>
+        </div>
+        <div class="footer-right">
+          <button class="footer-link-btn" type="button" data-action="search">
+            <span data-ui="searchShort">Search</span> (<span data-kbd-shortcut>Ctrl K</span>)
+          </button>
+          <a class="footer-top-link" href="#top" data-ui="backToTop">Back to top ↑</a>
+        </div>
+      </footer>
     </div>
 
-    <dialog class="panel-dialog" data-dialog="search" aria-labelledby="search-title">
-      <form method="dialog">
+    <div class="toast-region" aria-live="polite" aria-atomic="true">
+      <div class="toast" data-toast hidden></div>
+    </div>
+
+    <dialog class="panel-dialog command-dialog" data-dialog="search" aria-labelledby="search-title">
+      <form method="dialog" class="dialog-surface">
         <div class="dialog-head">
-          <h2 id="search-title" data-ui="searchTitle">Search</h2>
-          <button class="icon-button" value="close" aria-label="Close search">
+          <div>
+            <h2 id="search-title" data-ui="searchTitle">Command &amp; Search</h2>
+            <p class="dialog-sub" data-ui="searchLabel">Jump to sections, papers, styles, or actions</p>
+          </div>
+          <button class="control-btn icon-only" value="close" aria-label="Close search">
             <span aria-hidden="true">×</span>
           </button>
         </div>
+
         <label class="search-field">
-          <span data-ui="searchLabel">Search public profile sections</span>
-          <input type="search" data-search-input>
+          <svg class="icon-svg search-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" data-search-input autocomplete="off" spellcheck="false">
+          <kbd class="kbd-hint">ESC</kbd>
         </label>
-        <div class="search-results" data-search-results aria-live="polite"></div>
+
+        <div class="search-results" data-search-results aria-live="polite" role="listbox"></div>
+
+        <div class="dialog-foot">
+          <span data-ui="searchNavHint">↑↓ Navigate · Enter Open · Esc Close</span>
+        </div>
       </form>
     </dialog>
 
     <dialog class="panel-dialog" data-dialog="settings" aria-labelledby="settings-title">
-      <form method="dialog">
+      <form method="dialog" class="dialog-surface">
         <div class="dialog-head">
-          <h2 id="settings-title" data-ui="settingsTitle">Settings</h2>
-          <button class="icon-button" value="close" aria-label="Close settings">
+          <div>
+            <h2 id="settings-title" data-ui="settingsTitle">Appearance &amp; Settings</h2>
+            <p class="dialog-sub" data-ui="settingsSubtitle">Customize visual style, theme, and language</p>
+          </div>
+          <button class="control-btn icon-only" value="close" aria-label="Close settings">
             <span aria-hidden="true">×</span>
           </button>
         </div>
+
+        <div class="settings-group">
+          <p class="settings-group-label" data-ui="styleSetting">Visual Style</p>
+          <div class="style-cards" data-settings-styles>
+            <button class="style-card" type="button" data-set-style="lab" aria-pressed="true">
+              <strong data-ui="styleLab">Interactive Lab</strong>
+              <span data-ui="styleLabDesc">Research canvas, soft technical grid, crisp motion.</span>
+            </button>
+            <button class="style-card" type="button" data-set-style="editorial" aria-pressed="false">
+              <strong data-ui="styleEditorial">Editorial</strong>
+              <span data-ui="styleEditorialDesc">Serif typography, warm archival paper, hairline rules.</span>
+            </button>
+            <button class="style-card" type="button" data-set-style="bento" aria-pressed="false">
+              <strong data-ui="styleBento">Minimal Bento</strong>
+              <span data-ui="styleBentoDesc">High-contrast modular cards, compact precision grid.</span>
+            </button>
+          </div>
+        </div>
+
         <div class="settings-list">
           <button class="setting-row" type="button" data-action="language">
             <span data-ui="languageSetting">Language</span>
@@ -91,6 +313,10 @@
           <button class="setting-row" type="button" data-action="theme">
             <span data-ui="themeSetting">Theme</span>
             <strong data-setting-theme>Light</strong>
+          </button>
+          <button class="setting-row" type="button" data-action="print">
+            <span data-ui="printAction">Print / Export PDF</span>
+            <strong data-ui="printReady">A4 Clean</strong>
           </button>
         </div>
       </form>
